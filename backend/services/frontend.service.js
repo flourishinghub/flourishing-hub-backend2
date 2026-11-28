@@ -22,6 +22,7 @@ const PROGRAMME_LABELS = {
   PHD: "PhD",
   MSC: "MSc",
   MA: "MA",
+  MBA: "MBA",
   OTHER: "Other"
 };
 

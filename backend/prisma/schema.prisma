@@ -30,6 +30,7 @@ enum Programme {
   PHD
   MSC
   MA
+  MBA
   DUAL_DEGREE
   OTHER
 }

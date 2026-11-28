@@ -36,7 +36,7 @@ export const registerSchema = z.object({
           .refine((v) => !looksLikePhoneNumber(v), "Roll number looks like a phone number — enter your actual roll number"),
         department: z.string().min(2).max(80),
         yearOfStudy: z.coerce.number().int().min(1).max(10),
-        programme: z.enum(["BTECH", "BDES", "BS", "MTECH", "PHD", "MSC", "MA", "DUAL_DEGREE", "OTHER"]),
+        programme: z.enum(["BTECH", "BDES", "BS", "MTECH", "PHD", "MSC", "MA", "MBA", "DUAL_DEGREE", "OTHER"]),
         section: z.string().max(40).optional(),
         cohort: z.string().max(40).optional()
       })
