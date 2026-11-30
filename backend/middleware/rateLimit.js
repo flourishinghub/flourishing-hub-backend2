@@ -34,9 +34,27 @@ export const apiLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: rateLimitKey,
+  // Walk-in (Recharge Zone QR) traffic is unauthenticated and, on campus
+  // WiFi, shares one public IP — keep it out of the shared IP bucket so a
+  // crowd checking in can't 429 other anonymous requests (login/signup).
+  // It has its own walkInLimiter below.
+  skip: (req) => req.path.startsWith(`${env.API_PREFIX}/walk-in/`),
   message: {
     success: false,
     message: "Too many requests, please try again later"
+  }
+});
+
+// Own budget for the public walk-in check-in routes (per IP; a check-in is
+// 2 requests, so this allows ~1000 visitors per 15 min behind one NAT IP).
+export const walkInLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 2000,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many check-ins right now, please try again in a minute"
   }
 });
 

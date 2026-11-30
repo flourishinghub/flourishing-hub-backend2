@@ -1,0 +1,37 @@
+// Walk-in (no-login) check-in programmes. Times are IST. A programme accepts
+// check-ins only inside one of its windows (plus GRACE_MINUTES either side)
+// and never after `closesAt`.
+//
+// The Google OAuth client id is public (it is embedded in the browser page),
+// so a default here is fine; GOOGLE_CLIENT_ID in the environment overrides it.
+export const WALK_IN_GOOGLE_CLIENT_ID =
+  process.env.GOOGLE_CLIENT_ID || "431003292677-nhs1ss22mkcnvbkj8kdsag3td3fja21m.apps.googleusercontent.com";
+
+export const GRACE_MINUTES = 30;
+
+const days = (from, to, start, end) => {
+  const out = [];
+  for (let d = from; d <= to; d += 1) {
+    const day = `2026-12-${String(d).padStart(2, "0")}`;
+    out.push({ start: `${day}T${start}:00+05:30`, end: `${day}T${end}:00+05:30` });
+  }
+  return out;
+};
+
+export const WALK_IN_PROGRAMS = {
+  "recharge-zone": {
+    title: "Recharge Zone",
+    subtitle: "Student Wellness Centre, IIT Bombay",
+    // 1-6 Dec 6-10 PM, 7-10 Dec 4-8 PM (mam's notice, 27 Nov 2026)
+    windows: [...days(1, 6, "18:00", "22:00"), ...days(7, 10, "16:00", "20:00")],
+    closesAt: "2026-12-10T20:30:00+05:30"
+  },
+  // Always-open copy for testing the flow before 1 Dec; its rows are kept
+  // separate (programCode) and can be ignored in reports.
+  "recharge-zone-test": {
+    title: "Recharge Zone (TEST)",
+    subtitle: "Test page — not counted",
+    windows: [{ start: "2026-11-30T00:00:00+05:30", end: "2026-12-10T20:00:00+05:30" }],
+    closesAt: "2026-12-10T20:30:00+05:30"
+  }
+};

@@ -17,6 +17,7 @@ import { quizRoutes } from "./quiz.routes.js";
 import { quizLibraryRoutes } from "./quiz-library.routes.js";
 import { feedbackLibraryRoutes } from "./feedback-library.routes.js";
 import { batchAssignmentRoutes } from "./batchAssignment.routes.js";
+import { walkInRoutes } from "./walkIn.routes.js";
 
 export const router = Router();
 
@@ -37,6 +38,7 @@ router.use("/quiz", quizRoutes);
 router.use("/quiz-library", quizLibraryRoutes); // Reusable Quiz-library CRUD (Forms tab)
 router.use("/feedback-library", feedbackLibraryRoutes); // Reusable Feedback-library CRUD (Forms tab)
 router.use("/batch-assignments", batchAssignmentRoutes);
+router.use("/walk-in", walkInRoutes); // Public no-login QR check-in (Recharge Zone, 1-10 Dec 2026)
 
 
 

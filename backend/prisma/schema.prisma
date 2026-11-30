@@ -804,3 +804,25 @@ model BatchAssignment {
   // just a guarantee the DB itself won't end up holding true duplicates.
   @@unique([courseModuleId, batchCode, rollNumber])
 }
+
+// Walk-in check-ins for drop-in programmes (e.g. the Recharge Zone, 1-10 Dec
+// 2026): a student scans a QR, picks a Google account, and is counted — no
+// Flourishing Hub login or registration. Deliberately standalone (no relation
+// to Event/User) so it cannot affect the normal signup/registration/check-in
+// flow. userId is filled only when the Google email matches an existing
+// account, for later reporting. One row per programme, IST day and email.
+model WalkInCheckIn {
+  id          String   @id @default(cuid())
+  programCode String
+  visitDate   String   // IST calendar day, YYYY-MM-DD
+  email       String
+  name        String?
+  googleSub   String?
+  userId      String?
+  ipAddress   String?
+  userAgent   String?
+  checkedInAt DateTime @default(now())
+
+  @@unique([programCode, visitDate, email])
+  @@index([programCode, checkedInAt])
+}
