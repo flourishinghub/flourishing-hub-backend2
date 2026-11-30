@@ -26,6 +26,19 @@ export const WALK_IN_PROGRAMS = {
     windows: [...days(1, 6, "18:00", "22:00"), ...days(7, 10, "16:00", "20:00")],
     closesAt: "2026-12-10T20:30:00+05:30"
   },
+  // Separate stall, same timings as the Recharge Zone (Revati mam, 30 Nov 2026).
+  "art-therapy": {
+    title: "Art Therapy Stall",
+    subtitle: "Student Wellness Centre, IIT Bombay",
+    windows: [...days(1, 6, "18:00", "22:00"), ...days(7, 10, "16:00", "20:00")],
+    closesAt: "2026-12-10T20:30:00+05:30"
+  },
+  "art-therapy-test": {
+    title: "Art Therapy Stall (TEST)",
+    subtitle: "Test page — not counted",
+    windows: [{ start: "2026-11-30T00:00:00+05:30", end: "2026-12-10T20:00:00+05:30" }],
+    closesAt: "2026-12-10T20:30:00+05:30"
+  },
   // Always-open copy for testing the flow before 1 Dec; its rows are kept
   // separate (programCode) and can be ignored in reports.
   "recharge-zone-test": {
