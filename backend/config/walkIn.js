@@ -7,6 +7,7 @@
 export const WALK_IN_GOOGLE_CLIENT_ID =
   process.env.GOOGLE_CLIENT_ID || "431003292677-nhs1ss22mkcnvbkj8kdsag3td3fja21m.apps.googleusercontent.com";
 
+// feedbackUrl (1 Dec 2026): Google Form shown as a button after check-in.
 export const GRACE_MINUTES = 30;
 
 const days = (from, to, start, end) => {
@@ -21,6 +22,7 @@ const days = (from, to, start, end) => {
 export const WALK_IN_PROGRAMS = {
   "recharge-zone": {
     title: "Recharge Zone",
+    feedbackUrl: "https://forms.gle/V4aMPPNyzx6VsRzq8",
     subtitle: "Student Wellness Centre, IIT Bombay",
     // 1-6 Dec 6-10 PM, 7-10 Dec 4-8 PM (mam's notice, 27 Nov 2026)
     windows: [...days(1, 6, "18:00", "22:00"), ...days(7, 10, "16:00", "20:00")],
@@ -29,12 +31,14 @@ export const WALK_IN_PROGRAMS = {
   // Separate stall, same timings as the Recharge Zone (Revati mam, 30 Nov 2026).
   "art-therapy": {
     title: "Art Therapy Stall",
+    feedbackUrl: "https://forms.gle/Kif8NqzaEjkMTFpg7",
     subtitle: "Student Wellness Centre, IIT Bombay",
     windows: [...days(1, 6, "18:00", "22:00"), ...days(7, 10, "16:00", "20:00")],
     closesAt: "2026-12-10T20:30:00+05:30"
   },
   "art-therapy-test": {
     title: "Art Therapy Stall (TEST)",
+    feedbackUrl: "https://forms.gle/Kif8NqzaEjkMTFpg7",
     subtitle: "Test page — not counted",
     windows: [{ start: "2026-11-30T00:00:00+05:30", end: "2026-12-10T20:00:00+05:30" }],
     closesAt: "2026-12-10T20:30:00+05:30"
@@ -43,6 +47,7 @@ export const WALK_IN_PROGRAMS = {
   // separate (programCode) and can be ignored in reports.
   "recharge-zone-test": {
     title: "Recharge Zone (TEST)",
+    feedbackUrl: "https://forms.gle/V4aMPPNyzx6VsRzq8",
     subtitle: "Test page — not counted",
     windows: [{ start: "2026-11-30T00:00:00+05:30", end: "2026-12-10T20:00:00+05:30" }],
     closesAt: "2026-12-10T20:30:00+05:30"

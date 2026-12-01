@@ -35,6 +35,7 @@ export const getWalkInProgram = (code) => {
     code,
     title: program.title,
     subtitle: program.subtitle,
+    feedbackUrl: program.feedbackUrl || null,
     googleClientId: WALK_IN_GOOGLE_CLIENT_ID,
     open: s.open,
     ended: s.closed || (!s.current && !s.next),
