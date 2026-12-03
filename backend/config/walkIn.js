@@ -24,8 +24,8 @@ export const WALK_IN_PROGRAMS = {
     title: "Recharge Zone",
     feedbackUrl: "https://forms.gle/V4aMPPNyzx6VsRzq8",
     subtitle: "Student Wellness Centre, IIT Bombay",
-    // 1-6 Dec 6-10 PM, 7-10 Dec 4-8 PM (mam's notice, 27 Nov 2026)
-    windows: [...days(1, 6, "18:00", "22:00"), ...days(7, 10, "16:00", "20:00")],
+    // 1-6 Dec 6-10 PM, 7-10 Dec 4-8 PM (mam's notice, 27 Nov 2026); 3 Dec changed to 4-10 PM (user, 3 Dec)
+    windows: [...days(1, 2, "18:00", "22:00"), ...days(3, 3, "16:00", "22:00"), ...days(4, 6, "18:00", "22:00"), ...days(7, 10, "16:00", "20:00")],
     closesAt: "2026-12-10T20:30:00+05:30"
   },
   // Separate stall, same timings as the Recharge Zone (Revati mam, 30 Nov 2026).
@@ -33,7 +33,7 @@ export const WALK_IN_PROGRAMS = {
     title: "Art Therapy Stall",
     feedbackUrl: "https://forms.gle/Kif8NqzaEjkMTFpg7",
     subtitle: "Student Wellness Centre, IIT Bombay",
-    windows: [...days(1, 6, "18:00", "22:00"), ...days(7, 10, "16:00", "20:00")],
+    windows: [...days(1, 2, "18:00", "22:00"), ...days(3, 3, "16:00", "22:00"), ...days(4, 6, "18:00", "22:00"), ...days(7, 10, "16:00", "20:00")],
     closesAt: "2026-12-10T20:30:00+05:30"
   },
   "art-therapy-test": {
