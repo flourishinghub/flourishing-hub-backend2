@@ -5,7 +5,7 @@ export const listUsersSchema = z.object({
   body: z.object({}).optional(),
   params: z.object({}).optional(),
   query: z.object({
-    role: z.enum(["STUDENT", "INSTRUCTOR", "ADMIN", "VOLUNTEER", "ASSOCIATE_INSTRUCTOR"]).optional(),
+    role: z.enum(["STUDENT", "INSTRUCTOR", "ADMIN", "VOLUNTEER", "ASSOCIATE_INSTRUCTOR", "STAFF"]).optional(),
     search: z.string().optional(),
     department: z.string().optional(),
     programme: z.enum(["BTECH", "BDES", "BS", "MTECH", "PHD", "MSC", "MA", "MBA", "OTHER"]).optional(),
@@ -18,7 +18,7 @@ export const listUsersSchema = z.object({
 
 export const updateUserRoleSchema = z.object({
   body: z.object({
-    role: z.enum(["STUDENT", "INSTRUCTOR", "ADMIN", "VOLUNTEER", "ASSOCIATE_INSTRUCTOR"])
+    role: z.enum(["STUDENT", "INSTRUCTOR", "ADMIN", "VOLUNTEER", "ASSOCIATE_INSTRUCTOR", "STAFF"])
   }),
   params: z.object({
     userId: z.string().min(5)

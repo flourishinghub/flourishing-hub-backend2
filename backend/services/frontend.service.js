@@ -1,3 +1,4 @@
+import { PARTICIPANT_ROLES } from "../utils/roles.js";
 import { StatusCodes } from "http-status-codes";
 import crypto from "node:crypto";
 
@@ -106,7 +107,8 @@ const getFrontendRole = (user, explicitRole) => {
     INSTRUCTOR: "instructor",
     ADMIN: "admin",
     VOLUNTEER: "volunteer",
-    ASSOCIATE_INSTRUCTOR: "associate-instructor"
+    ASSOCIATE_INSTRUCTOR: "associate-instructor",
+    STAFF: "staff"
   }[user.role];
 };
 
@@ -309,7 +311,7 @@ const buildStudentLikeProfile = async (userId, explicitRole) => {
   // (see wellnessVisibility.service.js).
   const wellnessOpen = await getWellnessVisibilityCondition(user);
   const studentVisibilityFilter =
-    user.role === "STUDENT"
+    PARTICIPANT_ROLES.includes(user.role)
       ? {
           OR: [
             { batch: null },
@@ -944,7 +946,7 @@ export const listFrontendEvents = async (user, explicitRole) => {
   // (see wellnessVisibility.service.js).
   const wellnessOpen = await getWellnessVisibilityCondition(user);
   const studentVisibilityFilter =
-    user.role === "STUDENT"
+    PARTICIPANT_ROLES.includes(user.role)
       ? {
           OR: [
             { batch: null },

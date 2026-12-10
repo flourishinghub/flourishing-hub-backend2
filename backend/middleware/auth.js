@@ -24,7 +24,8 @@ const loadUser = async (payload) => {
     include: {
       studentProfile: true,
       instructorProfile: true,
-      adminProfile: true
+      adminProfile: true,
+      staffProfile: true
     }
   });
 

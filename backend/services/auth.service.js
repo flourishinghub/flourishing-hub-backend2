@@ -73,6 +73,16 @@ export const register = async (payload) => {
     };
   }
 
+  // Staff (office / non-teaching) signups are participants with their own
+  // profile; never a student roll number, never an instructor profile.
+  if (payload.role === "STAFF") {
+    if (!payload.staffProfile) {
+      throw new ApiError(StatusCodes.BAD_REQUEST, "Staff registration requires staff details");
+    }
+    delete payload.studentProfile;
+    delete payload.instructorProfile;
+  }
+
   if ((payload.role === "STUDENT" || payload.role === "VOLUNTEER") && !payload.studentProfile) {
     throw new ApiError(
       StatusCodes.BAD_REQUEST,
@@ -232,12 +242,25 @@ const passwordHash = await bcrypt.hash(payload.password, 10);
                 create: payload.instructorProfile || {}
               }
             : undefined,
-        adminProfile: undefined
+        adminProfile: undefined,
+        staffProfile:
+          payload.role === "STAFF"
+            ? {
+                create: {
+                  memberType: "Staff",
+                  department: payload.staffProfile.department,
+                  gender: payload.staffProfile.gender,
+                  workExperience: payload.staffProfile.workExperience,
+                  employeeId: payload.staffProfile.employeeId || null
+                }
+              }
+            : undefined
       },
       include: {
         studentProfile: true,
         instructorProfile: true,
-        adminProfile: true
+        adminProfile: true,
+        staffProfile: true
       }
     });
   } catch (error) {
@@ -319,7 +342,8 @@ export const login = async ({ email, password }) => {
     include: {
       studentProfile: true,
       instructorProfile: true,
-      adminProfile: true
+      adminProfile: true,
+      staffProfile: true
     }
   });
 
@@ -332,7 +356,7 @@ export const login = async ({ email, password }) => {
     if (linked) {
       user = await prisma.user.findUnique({
         where: { id: linked.userId },
-        include: { studentProfile: true, instructorProfile: true, adminProfile: true }
+        include: { studentProfile: true, instructorProfile: true, adminProfile: true, staffProfile: true }
       });
       credentialPasswordHash = linked.passwordHash;
     }

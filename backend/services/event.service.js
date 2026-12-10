@@ -1,3 +1,4 @@
+import { PARTICIPANT_ROLES } from "../utils/roles.js";
 import { StatusCodes } from "http-status-codes";
 
 import { prisma } from "../database/prisma.js";
@@ -212,7 +213,7 @@ export const listEvents = async (query, user) => {
       OR: [
         { batch: null },
         ...(query.batch ? [{ batch: { equals: query.batch, mode: "insensitive" } }] : []),
-        ...(user?.role === "STUDENT" ? [{ registrations: { some: { userId: user.id, status: { not: "CANCELLED" } } } }] : []),
+        ...(PARTICIPANT_ROLES.includes(user?.role) ? [{ registrations: { some: { userId: user.id, status: { not: "CANCELLED" } } } }] : []),
         ...(wellnessOpen ? [wellnessOpen] : [])
       ]
     });
@@ -237,7 +238,7 @@ export const listEvents = async (query, user) => {
   // set to CANCELLED rather than deleted, to keep the history — so it must
   // be excluded here too, or the stale/old batch's workshop keeps showing
   // as "theirs" alongside the new one.
-  if (user?.role === "STUDENT") {
+  if (PARTICIPANT_ROLES.includes(user?.role)) {
     andConditions.push({
       OR: [
         { batch: null },

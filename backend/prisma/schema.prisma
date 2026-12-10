@@ -14,6 +14,7 @@ enum UserRole {
   ADMIN
   VOLUNTEER
   ASSOCIATE_INSTRUCTOR
+  STAFF
 }
 
 enum CheckInStatus {
@@ -127,6 +128,7 @@ model User {
   studentProfile     StudentProfile?
   instructorProfile  InstructorProfile?
   adminProfile       AdminProfile?
+  staffProfile       StaffProfile?
   refreshTokens      RefreshToken[]
   createdEvents      Event[]            @relation("EventCreatedBy")
   createdTemplates   EventTemplate[]    @relation("TemplateCreatedBy")
@@ -187,6 +189,22 @@ model InstructorProfile {
   userId         String   @unique
   designation    String?
   department     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Non-teaching / office staff who sign up as participants (Staff option on the
+// signup page, e.g. ESE Dept "Retreat on Campus" training, Dec 2026). They use
+// the participant (student-like) flow, NOT the instructor dashboard.
+model StaffProfile {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  memberType     String   @default("Staff")
+  department     String
+  gender         String
+  workExperience String
+  employeeId     String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)

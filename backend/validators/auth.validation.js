@@ -15,12 +15,15 @@ export const looksLikePhoneNumber = (v) => /^\+?\d{10,}$/.test(String(v).trim())
 // An IITB address whose local part is itself a roll number (24b0665@iitb.ac.in).
 const ROLL_STYLE_LOCAL_PART = /^(\d{2}[a-z]{1,2}\d{3,6}|\d{9})$/i;
 
+export const STAFF_GENDERS = ["Male", "Female", "Other"];
+export const STAFF_WORK_EXPERIENCE = ["0-5 yrs", "5-10 yrs", "10-20 yrs", "More than 20 yrs"];
+
 export const registerSchema = z.object({
   body: z.object({
     name: z.string().min(2).max(120),
     email: z.string().email(), // Allow all emails - IITB gets OTP, non-IITB gets admin approval
     password: passwordRule,
-    role: z.enum(["STUDENT", "INSTRUCTOR", "VOLUNTEER"]).default("STUDENT"),
+    role: z.enum(["STUDENT", "INSTRUCTOR", "VOLUNTEER", "STAFF"]).default("STUDENT"),
     employeeId: z.string().min(3).max(40).optional(),
     profileImageUrl: z.string().url().optional(),
     studentProfile: z
@@ -46,8 +49,21 @@ export const registerSchema = z.object({
         designation: z.string().max(120).optional(),
         department: z.string().max(120).optional()
       })
+      .optional(),
+    // Staff option on the signup page (office / non-teaching staff).
+    staffProfile: z
+      .object({
+        memberType: z.literal("Staff").default("Staff"),
+        department: z.string().trim().min(2).max(120),
+        gender: z.enum(STAFF_GENDERS),
+        workExperience: z.enum(STAFF_WORK_EXPERIENCE),
+        employeeId: z.string().trim().max(40).optional()
+      })
       .optional()
   }).superRefine((body, ctx) => {
+    if (body.role === "STAFF" && !body.staffProfile) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["staffProfile"], message: "Staff details are required" });
+    }
     // When the institute email is itself the roll number, the typed roll must
     // be the same one. A mismatch (23b0412 for 23b0411@, a phone number for
     // 24b0665@) leaves the account unmatched to its batch CSV and sheet rows,

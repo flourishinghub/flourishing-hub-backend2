@@ -8,7 +8,8 @@ export const getUserProfile = async (userId) => {
     include: {
       studentProfile: true,
       instructorProfile: true,
-      adminProfile: true
+      adminProfile: true,
+      staffProfile: true
     }
   });
 
@@ -25,7 +26,8 @@ export const updateUserProfile = async (userId, profileData) => {
     include: {
       studentProfile: true,
       instructorProfile: true,
-      adminProfile: true
+      adminProfile: true,
+      staffProfile: true
     }
   });
 
@@ -44,7 +46,8 @@ export const updateUserProfile = async (userId, profileData) => {
     include: {
       studentProfile: true,
       instructorProfile: true,
-      adminProfile: true
+      adminProfile: true,
+      staffProfile: true
     }
   });
 
@@ -79,7 +82,8 @@ export const updateUserProfile = async (userId, profileData) => {
     include: {
       studentProfile: true,
       instructorProfile: true,
-      adminProfile: true
+      adminProfile: true,
+      staffProfile: true
     }
   });
 };
