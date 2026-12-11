@@ -50,10 +50,11 @@ export const registerSchema = z.object({
         department: z.string().max(120).optional()
       })
       .optional(),
-    // Staff option on the signup page (office / non-teaching staff).
+    // Staff / Faculty options on the signup page (participants, not instructors).
     staffProfile: z
       .object({
-        memberType: z.literal("Staff").default("Staff"),
+        // Faculty use the same participant account type; memberType tells them apart.
+        memberType: z.enum(["Staff", "Faculty"]).default("Staff"),
         department: z.string().trim().min(2).max(120),
         gender: z.enum(STAFF_GENDERS),
         workExperience: z.enum(STAFF_WORK_EXPERIENCE),
@@ -66,7 +67,7 @@ export const registerSchema = z.object({
     }
     // Staff sign up with their LDAP (@iitb.ac.in) email only.
     if (body.role === "STAFF" && !body.email.trim().toLowerCase().endsWith("@iitb.ac.in")) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["email"], message: "Staff must sign up with their LDAP email (@iitb.ac.in)" });
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["email"], message: "Staff / Faculty must sign up with their LDAP email (@iitb.ac.in)" });
     }
     // When the institute email is itself the roll number, the typed roll must
     // be the same one. A mismatch (23b0412 for 23b0411@, a phone number for

@@ -247,7 +247,7 @@ const passwordHash = await bcrypt.hash(payload.password, 10);
           payload.role === "STAFF"
             ? {
                 create: {
-                  memberType: "Staff",
+                  memberType: payload.staffProfile.memberType || "Staff",
                   department: payload.staffProfile.department,
                   gender: payload.staffProfile.gender,
                   workExperience: payload.staffProfile.workExperience,
