@@ -1,3 +1,4 @@
+import { hidesStaffOnly } from "../utils/roles.js";
 import { StatusCodes } from "http-status-codes";
 
 import { prisma } from "../database/prisma.js";
@@ -21,13 +22,17 @@ export const registerForEvent = async ({ eventId, asVolunteer }, user) => {
           registrations: { where: { status: { notIn: INACTIVE_REGISTRATION_STATUSES } } }
         }
       },
-      course: { select: { id: true, name: true, code: true, isCompulsory: true } },
+      course: { select: { id: true, name: true, code: true, isCompulsory: true, staffOnly: true } },
       courseModule: { select: { id: true, title: true } }
     }
   });
 
   if (!event || event.status !== "PUBLISHED") {
     throw new ApiError(StatusCodes.NOT_FOUND, "Event is not available for registration");
+  }
+
+  if (event.course?.staffOnly && hidesStaffOnly(user)) {
+    throw new ApiError(StatusCodes.FORBIDDEN, "This workshop is for Faculty / Staff only");
   }
 
   // A batch-scoped compulsory workshop only belongs to the batch it was

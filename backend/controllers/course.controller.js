@@ -4,7 +4,7 @@ import * as courseService from "../services/course.service.js";
 export const getAllCourses = async (req, res, next) => {
   try {
     const { status } = req.query;
-    const courses = await courseService.getAllCourses({ status });
+    const courses = await courseService.getAllCourses({ status }, req.user);
     res.status(StatusCodes.OK).json({ success: true, data: courses });
   } catch (error) {
     next(error);

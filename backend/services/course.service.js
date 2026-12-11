@@ -1,3 +1,4 @@
+import { hidesStaffOnly } from "../utils/roles.js";
 import { prisma } from "../database/prisma.js";
 import { ApiError } from "../utils/ApiError.js";
 import { StatusCodes } from "http-status-codes";
@@ -34,10 +35,12 @@ export const notifyCourseBundleRegistration = async (userIds, courseId) => {
   ).catch(() => {});
 };
 
-export const getAllCourses = async (filters = {}) => {
+export const getAllCourses = async (filters = {}, user = null) => {
   const { status } = filters;
   const where = {};
   if (status) where.status = status;
+  // Faculty/Staff-only courses are not listed for students.
+  if (user && hidesStaffOnly(user)) where.staffOnly = false;
 
   return prisma.course.findMany({
     where,
@@ -331,6 +334,7 @@ export const selfEnrollToCourse = async (courseId, userId) => {
   if (!course) throw new ApiError(StatusCodes.NOT_FOUND, 'Course not found');
   if (course.status !== 'ACTIVE') throw new ApiError(StatusCodes.BAD_REQUEST, 'Course is not currently active');
   if (course.isCompulsory) throw new ApiError(StatusCodes.BAD_REQUEST, 'Compulsory courses are assigned by admin only');
+  if (course.staffOnly) throw new ApiError(StatusCodes.FORBIDDEN, 'This course is for Faculty / Staff only');
 
   const events = course.events;
   if (events.length === 0) throw new ApiError(StatusCodes.BAD_REQUEST, 'Course has no workshops to enroll into');

@@ -1,4 +1,4 @@
-import { PARTICIPANT_ROLES } from "../utils/roles.js";
+import { PARTICIPANT_ROLES, hidesStaffOnly, NOT_STAFF_ONLY } from "../utils/roles.js";
 import { StatusCodes } from "http-status-codes";
 import crypto from "node:crypto";
 
@@ -319,7 +319,8 @@ const buildStudentLikeProfile = async (userId, explicitRole) => {
             { registrationMode: { not: "COMPULSORY" } },
             { registrations: { some: { userId, status: { not: "CANCELLED" } } } },
             ...(wellnessOpen ? [wellnessOpen] : [])
-          ]
+          ],
+          ...(hidesStaffOnly(user) ? NOT_STAFF_ONLY : {})
         }
       : {};
 
@@ -954,7 +955,8 @@ export const listFrontendEvents = async (user, explicitRole) => {
             { registrationMode: { not: "COMPULSORY" } },
             { registrations: { some: { userId: user.id, status: { not: "CANCELLED" } } } },
             ...(wellnessOpen ? [wellnessOpen] : [])
-          ]
+          ],
+          ...(hidesStaffOnly(user) ? NOT_STAFF_ONLY : {})
         }
       : {};
 

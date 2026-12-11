@@ -1,4 +1,4 @@
-import { PARTICIPANT_ROLES } from "../utils/roles.js";
+import { PARTICIPANT_ROLES, hidesStaffOnly, NOT_STAFF_ONLY } from "../utils/roles.js";
 import { StatusCodes } from "http-status-codes";
 
 import { prisma } from "../database/prisma.js";
@@ -249,6 +249,8 @@ export const listEvents = async (query, user) => {
       ]
     });
   }
+
+  if (hidesStaffOnly(user)) andConditions.push(NOT_STAFF_ONLY);
 
   const where = {
     status: query.status || "PUBLISHED",

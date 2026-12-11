@@ -594,6 +594,9 @@ model Course {
   // course's modules — drives Pass/Fail grading in admin Analytics. Separate
   // from isCompulsory: compulsory bundle courses don't all have a quiz.
   hasQuiz            Boolean       @default(false)
+  // Faculty/Staff-only course (e.g. Retreat on Campus, Dec 2026): its workshops
+  // are hidden from students and only STAFF accounts (or admin) can register.
+  staffOnly          Boolean       @default(false)
   startDate          DateTime?
   endDate            DateTime?
   capacity           Int?
