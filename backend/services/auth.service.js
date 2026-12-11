@@ -251,7 +251,7 @@ const passwordHash = await bcrypt.hash(payload.password, 10);
                   department: payload.staffProfile.department,
                   gender: payload.staffProfile.gender,
                   workExperience: payload.staffProfile.workExperience,
-                  employeeId: payload.staffProfile.employeeId || null
+                  employeeId: payload.staffProfile.employeeId
                 }
               }
             : undefined

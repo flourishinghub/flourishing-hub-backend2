@@ -57,12 +57,16 @@ export const registerSchema = z.object({
         department: z.string().trim().min(2).max(120),
         gender: z.enum(STAFF_GENDERS),
         workExperience: z.enum(STAFF_WORK_EXPERIENCE),
-        employeeId: z.string().trim().max(40).optional()
+        employeeId: z.string().trim().min(3, "Employee ID is required").max(40)
       })
       .optional()
   }).superRefine((body, ctx) => {
     if (body.role === "STAFF" && !body.staffProfile) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["staffProfile"], message: "Staff details are required" });
+    }
+    // Staff sign up with their LDAP (@iitb.ac.in) email only.
+    if (body.role === "STAFF" && !body.email.trim().toLowerCase().endsWith("@iitb.ac.in")) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["email"], message: "Staff must sign up with their LDAP email (@iitb.ac.in)" });
     }
     // When the institute email is itself the roll number, the typed roll must
     // be the same one. A mismatch (23b0412 for 23b0411@, a phone number for

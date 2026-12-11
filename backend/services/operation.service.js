@@ -995,7 +995,9 @@ export const getMyFeedbackForm = async (eventId, actor) => {
   if (!form) {
     return { available: false };
   }
-  if (!actor.studentProfile) {
+  // Staff (no StudentProfile) can fill the in-built feedback form too: the
+  // response is keyed by userId, not by student profile.
+  if (!actor.studentProfile && actor.role !== "STAFF") {
     throw new ApiError(StatusCodes.FORBIDDEN, "Only students can submit this feedback form");
   }
 
@@ -1034,7 +1036,9 @@ export const submitMyFeedbackForm = async (eventId, payload, actor) => {
   if (!form) {
     throw new ApiError(StatusCodes.NOT_FOUND, "No feedback form is configured for this event");
   }
-  if (!actor.studentProfile) {
+  // Staff (no StudentProfile) can fill the in-built feedback form too: the
+  // response is keyed by userId, not by student profile.
+  if (!actor.studentProfile && actor.role !== "STAFF") {
     throw new ApiError(StatusCodes.FORBIDDEN, "Only students can submit this feedback form");
   }
 
