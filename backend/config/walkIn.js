@@ -24,17 +24,17 @@ export const WALK_IN_PROGRAMS = {
     title: "Recharge Zone",
     feedbackUrl: "https://forms.gle/V4aMPPNyzx6VsRzq8",
     subtitle: "Student Wellness Centre, IIT Bombay",
-    // 1-6 Dec 6-10 PM, 7-10 Dec 4-8 PM (mam's notice, 27 Nov 2026); 3 Dec changed to 4-10 PM (user, 3 Dec); from 4 Dec every day 4-10 PM till 10 Dec (user, 4 Dec)
-    windows: [...days(1, 2, "18:00", "22:00"), ...days(3, 10, "16:00", "22:00")],
-    closesAt: "2026-12-10T22:30:00+05:30"
+    // 1-6 Dec 6-10 PM, 7-10 Dec 4-8 PM (mam's notice, 27 Nov 2026); 3 Dec changed to 4-10 PM (user, 3 Dec); from 4 Dec every day 4-10 PM till 10 Dec (user, 4 Dec); extended 12 + 13 Dec 4-10 PM (user, 12 Dec)
+    windows: [...days(1, 2, "18:00", "22:00"), ...days(3, 10, "16:00", "22:00"), ...days(12, 13, "16:00", "22:00")],
+    closesAt: "2026-12-13T22:30:00+05:30"
   },
   // Separate stall, same timings as the Recharge Zone (Revati mam, 30 Nov 2026).
   "art-therapy": {
     title: "Art Therapy Stall",
     feedbackUrl: "https://forms.gle/Kif8NqzaEjkMTFpg7",
     subtitle: "Student Wellness Centre, IIT Bombay",
-    windows: [...days(1, 2, "18:00", "22:00"), ...days(3, 10, "16:00", "22:00")],
-    closesAt: "2026-12-10T22:30:00+05:30"
+    windows: [...days(1, 2, "18:00", "22:00"), ...days(3, 10, "16:00", "22:00"), ...days(12, 13, "16:00", "22:00")],
+    closesAt: "2026-12-13T22:30:00+05:30"
   },
   "art-therapy-test": {
     title: "Art Therapy Stall (TEST)",
