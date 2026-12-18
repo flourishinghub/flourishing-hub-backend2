@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { prisma } from "../database/prisma.js";
 import { env } from "../config/index.js";
 import { ApiError } from "../utils/ApiError.js";
+import { isStaffInstituteEmail } from "../utils/roles.js";
 import {
   signAccessToken,
   signRefreshToken,
@@ -218,7 +219,9 @@ export const register = async (payload) => {
 const passwordHash = await bcrypt.hash(payload.password, 10);
 
   // Check if email is IITB email
-  const isIITBEmail = payload.email.trim().toLowerCase().endsWith('@iitb.ac.in');
+  // Staff with a department LDAP domain (@ese.iitb.ac.in) also take the OTP path.
+  const isIITBEmail = payload.email.trim().toLowerCase().endsWith('@iitb.ac.in')
+    || (payload.role === "STAFF" && isStaffInstituteEmail(payload.email));
 
   let user;
   try {

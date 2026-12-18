@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isStaffInstituteEmail } from "../utils/roles.js";
 
 const passwordRule = z
   .string()
@@ -65,9 +66,9 @@ export const registerSchema = z.object({
     if (body.role === "STAFF" && !body.staffProfile) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["staffProfile"], message: "Staff details are required" });
     }
-    // Staff sign up with their LDAP (@iitb.ac.in) email only.
-    if (body.role === "STAFF" && !body.email.trim().toLowerCase().endsWith("@iitb.ac.in")) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["email"], message: "Staff / Faculty must sign up with their LDAP email (@iitb.ac.in)" });
+    // Staff sign up with their LDAP email only (@iitb.ac.in, or @ese.iitb.ac.in for ESE).
+    if (body.role === "STAFF" && !isStaffInstituteEmail(body.email)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["email"], message: "Staff / Faculty must sign up with their LDAP email (@iitb.ac.in or @ese.iitb.ac.in)" });
     }
     // When the institute email is itself the roll number, the typed roll must
     // be the same one. A mismatch (23b0412 for 23b0411@, a phone number for
