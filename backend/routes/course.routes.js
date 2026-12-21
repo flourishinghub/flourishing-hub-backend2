@@ -26,7 +26,8 @@ router.delete("/:courseId", authorize("ADMIN"), courseController.deleteCourse);
 router.get("/:courseId/modules", courseModuleController.listModules);
 router.post("/:courseId/modules", authorize("ADMIN"), courseModuleController.createModule);
 router.get("/:courseId/modules/:id/usage", courseModuleController.getModuleUsage);
-router.get("/:courseId/modules/:id/quiz", courseModuleController.getModuleQuiz);
+// Admin only: the response carries every question's correctOption.
+router.get("/:courseId/modules/:id/quiz", authorize("ADMIN"), courseModuleController.getModuleQuiz);
 router.put(
   "/:courseId/modules/:id/quiz",
   authorize("ADMIN"),

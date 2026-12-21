@@ -35,12 +35,36 @@ export const updateUserProfile = async (userId, profileData) => {
     throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
   }
 
+  // Email and cohort can't be changed from the user's own profile: the email
+  // is the verified login identity (quiz scores and password resets follow
+  // it) and the cohort decides which batch's sessions a student sees. The
+  // profile form re-sends the current values, so only a real change is
+  // refused; admins change these through the admin user routes.
+  const requestedEmail =
+    typeof profileData.email === "string" ? profileData.email.trim().toLowerCase() : "";
+  if (requestedEmail && requestedEmail !== user.email.toLowerCase()) {
+    throw new ApiError(
+      StatusCodes.BAD_REQUEST,
+      "Email can't be changed from your profile. Please contact the Flourishing Hub team."
+    );
+  }
+  const requestedCohort = profileData.studentProfile?.cohort;
+  if (
+    requestedCohort &&
+    user.studentProfile &&
+    requestedCohort !== (user.studentProfile.cohort || "")
+  ) {
+    throw new ApiError(
+      StatusCodes.BAD_REQUEST,
+      "Batch/cohort can't be changed from your profile. Please contact the Flourishing Hub team."
+    );
+  }
+
   // Update basic user information
   const updatedUser = await prisma.user.update({
     where: { id: userId },
     data: {
       name: profileData.name || user.name,
-      email: profileData.email || user.email,
       profileImageUrl: profileData.profileImageUrl || user.profileImageUrl,
     },
     include: {

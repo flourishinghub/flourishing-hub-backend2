@@ -1417,9 +1417,22 @@ export const saveFrontendAvailability = async (eventId, payload, actor) => {
   };
 };
 
-export const selfAssignFrontendEvent = async (eventId, payload, actor, explicitRole) => {
-  const frontendRole = getFrontendRole(actor, explicitRole);
-  const staffRole = getStaffRoleForFrontendRole(frontendRole);
+// Staff role a user may take on an event by self-assigning, decided from the
+// account's real (DB) role. Students and Faculty/Staff participants get none:
+// an INSTRUCTOR assignment unlocks the registrant list, attendance marking
+// and check-in verification for that event.
+const SELF_ASSIGN_STAFF_ROLE = {
+  ADMIN: "INSTRUCTOR",
+  INSTRUCTOR: "INSTRUCTOR",
+  ASSOCIATE_INSTRUCTOR: "ASSOCIATE_INSTRUCTOR",
+  VOLUNTEER: "VOLUNTEER"
+};
+
+export const selfAssignFrontendEvent = async (eventId, payload, actor) => {
+  const staffRole = SELF_ASSIGN_STAFF_ROLE[actor.role];
+  if (!staffRole) {
+    throw new ApiError(StatusCodes.FORBIDDEN, "Only instructors and volunteers can self-assign to an event");
+  }
   const event = await prisma.event.findUnique({
     where: { id: eventId },
     include: {
