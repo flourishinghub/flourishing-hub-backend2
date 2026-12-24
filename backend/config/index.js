@@ -58,7 +58,12 @@ const envSchema = z.object({
   COURSES_SHEET_WEBAPP_URL: z.string().trim().optional(),
   COURSES_SHEET_SECRET: z.string().trim().optional(),
   // 20 past each hour (5 min after the Wellness sheet), so the two heavy syncs don't overlap.
-  COURSES_SHEET_CRON: z.string().default("20 * * * *")
+  COURSES_SHEET_CRON: z.string().default("20 * * * *"),
+  // Live FLC attendance sheet (cron/flcSheetSync.cron.js); same web app script, its own
+  // sheet + secret. Reads one small course, so it can run every 5 minutes.
+  FLC_SHEET_WEBAPP_URL: z.string().trim().optional(),
+  FLC_SHEET_SECRET: z.string().trim().optional(),
+  FLC_SHEET_CRON: z.string().default("*/5 * * * *")
 });
 
 const parsedEnv = envSchema.parse(process.env);
